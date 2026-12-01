@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
 
     steps:
@@ -28,11 +28,9 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Configure Android SDK
-        uses: android-actions/setup-android@v3
-
       - name: Install Android SDK packages
         run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
           sdkmanager "platforms;android-35" "build-tools;35.0.0"
           yes | sdkmanager --licenses > /dev/null || true
 
